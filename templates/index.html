@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Electros Ander</title>
+<style>*{box-sizing:border-box;} body{font-family:sans-serif;background:#f2f2f2;margin:0;padding:15px}h1{text-align:center}.caja{background:white;padding:15px;border-radius:10px;margin-bottom:15px}.rojo{border-left:6px solid red}.amarillo{border-left:6px solid #f5b301}input,select,button{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc}button{background:linear-gradient(135deg, #0090ff, #00cfff);color:white;font-weight:bold}.wsp{background:#25D366;color:white;text-decoration:none;padding:8px 12px;border-radius:8px;display:inline-block}
+@media (max-width: 600px){
+  *{box-sizing:border-box;} body{padding:10px !important;}
+  .caja{padding:12px !important; margin:5px 0 !important; border-radius:12px !important;}
+  h1{font-size:26px !important;}
+  h2{font-size:19px !important;}
+  input,select,button{font-size:16px !important; padding:13px !important;}
+  button{margin:8px 0 !important;}
+  table{font-size:13px !important; display:block; overflow-x:auto; white-space:nowrap;}
+  a.btn{padding:10px 14px !important; display:inline-block; margin:3px 0;}
+}
+</style>
+<style>
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f4f6fb!important;color:#1e293b;}
+h1,h2,h3{letter-spacing:-0.5px;}
+table{border-collapse:separate!important;border-spacing:0;overflow:hidden;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.06);background:white;}
+th{background:#111827!important;color:white!important;padding:12px!important;font-size:13px;text-transform:uppercase;letter-spacing:.5px;}
+td{padding:12px!important;border-bottom:1px solid #f1f5f9!important;}
+tr:last-child td{border-bottom:none!important;}
+a[href*="/pagar"]{display:inline-flex;align-items:center;gap:6px;background:#0f172a;color:white!important;padding:9px 20px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none!important;box-shadow:0 4px 14px rgba(15,23,42,.25);transition:.2s;}
+a[href*="/pagar"]:hover{background:#22c55e;transform:translateY(-1px);box-shadow:0 8px 18px rgba(34,197,94,.35);}
+a[href*="parcial"], button[name="parcial"]{display:inline-flex;align-items:center;gap:6px;background:white;color:#0ea5e9!important;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;border:1.5px solid #e0f2fe;cursor:pointer;transition:.2s;}
+a[href*="parcial"]:hover, button[name="parcial"]:hover{background:#f0f9ff;transform:translateY(-1px);}
+input,select{border-radius:10px!important;padding:10px 12px!important;border:1.5px solid #e2e8f0!important;outline:none;}
+input:focus{border-color:#22c55e!important;box-shadow:0 0 0 3px rgba(34,197,94,.15);}
+button[type="submit"]{border-radius:999px!important;padding:10px 22px!important;font-weight:700!important;}
+</style>
+<style>.btn-borrar{ background:linear-gradient(135deg,#ff6b6b,#ee5253); color:white; border:none; padding:8px 16px; border-radius:999px; font-weight:600; font-size:13px; box-shadow:0 4px 12px rgba(238,82,83,.35); cursor:pointer; transition:all .2s; } .btn-borrar:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(238,82,83,.45); }</style>
+<style>
+body{background:linear-gradient(180deg,#0f172a 0%,#1e3a8a 15%,#2563eb 35%,#38bdf8 60%,#bae6fd 85%,#e0f2fe 100%) !important;background-attachment:fixed;min-height:100vh}
+h1{color:white !important}
+h1 + p, .subtitulo{color:#bfdbfe !important}
+</style>
+
+<style>
+/* --- ESTILO PROFESIONAL --- */
+body{ font-family:'Segoe UI',system-ui,-apple-system,sans-serif !important; background:#f2f4f7 !important; color:#1e293b !important; }
+h1{ font-size:26px !important; font-weight:800 !important; color:#0f172a !important; letter-spacing:-.3px; }
+h2{ font-size:18px !important; font-weight:700 !important; color:#0f172a !important; margin:18px 0 10px !important; }
+.caja, .card, div[class*="caja"]{ background:#fff !important; border:1px solid #e2e8f0 !important; border-radius:14px !important; box-shadow:0 2px 10px rgba(15,23,42,.06) !important; padding:16px !important; }
+input, select{ border:1px solid #cbd5e1 !important; border-radius:10px !important; padding:10px 12px !important; font-size:15px !important; outline:none !important; background:#fff !important; }
+input:focus, select:focus{ border-color:#16a34a !important; box-shadow:0 0 0 3px rgba(22,163,74,.15) !important; }
+button, input[type="submit"], .btn{ border:none !important; border-radius:10px !important; padding:10px 16px !important; font-weight:700 !important; cursor:pointer !important; }
+button{ background:#16a34a !important; color:#fff !important; }
+button:hover{ background:#15803d !important; }
+a{ text-decoration:none !important; }
+/* Lista de clientes / tarjetas */
+.cliente-card{ background:#fff !important; border:1px solid #e2e8f0 !important; border-radius:12px !important; padding:12px 14px !important; margin:8px 0 !important; transition:all .15s !important; cursor:pointer !important; }
+.cliente-card:hover{ border-color:#16a34a !important; box-shadow:0 4px 14px rgba(22,163,74,.12) !important; transform:translateY(-1px); }
+.cliente-card .tilde-sel{ color:#16a34a !important; }
+/* Select de Nueva Venta */
+select[name="cliente_id"]{ width:100% !important; }
+/* Cartel de seleccionado */
+#selClienteMsg{ background:#dcfce7 !important; border-color:#16a34a !important; color:#166534 !important; border-radius:10px !important; }
+/* Badges de estado */
+p{ line-height:1.5 !important; }
+</style>
+</head>
+
+<body>
+<div style="background:#00cfff;color:white;padding:15px;border-radius:15px;text-align:center;font-size:22px;font-weight:bold;margin-bottom:15px;">💰 Total a cobrar: ${{ '{:,.2f}'.format(total_a_cobrar or 0).replace(',', 'X').replace('.', ',').replace('X', '.') }}</div>
+<h1 style="margin:0;"><img src="/static/logo.png" alt="Electros Ander" style="max-width:420px; width:90%; height:auto; display:block; margin:0 auto; border-radius:12px;"></h1>
+<div class="caja rojo"><br><br><div class="caja"><h2>Vencen HOY</h2>{% for c in vencen_hoy %}<p><b>{{ (c['nombre'] if 'nombre' in c.keys() else '') }}</b> - {{ (c['producto'] if 'producto' in c.keys() else '') }} - Cuota {{ (c['nro'] if 'nro' in c.keys() else '') }} de {{ (c['cant_cuotas'] if 'cant_cuotas' in c.keys() else '') }} - Pagadas: {{ (c['pagadas'] if 'pagadas' in c.keys() else '') }} - Faltan: {{ (c['faltan'] if 'faltan' in c.keys() else '') }} - ${{ (c['monto'] if 'monto' in c.keys() else 0) }} - Vence: {{ (c['vencimiento'] if 'vencimiento' in c.keys() else '') }}</p><form action="/pago_parcial/{{ (c['id'] if 'id' in c.keys() else '') }}" method="post" style="display:inline"><input name="monto" type="number" step="0.01" placeholder="Pago parcial" required style="width:110px"><button style="background:#2563eb !important;color:white !important;width:auto !important;padding:11px 20px !important;border-radius:12px !important;display:inline-block !important;font-weight:700 !important;border:none !important;cursor:pointer">Parcial</button></form> <a href="/pagar/{{ (c['id'] if 'id' in c.keys() else '') }}" onclick="return confirm(\'¿Estás seguro de que el cliente ya pagó toda la cuota?\');">✅ Pagada</a><hr>{% else %}<p>No hay vencimientos hoy.</p>{% endfor %}</div><h2>Vencidas / Hoy</h2>
+{% for c in vencidas %}<p><b>{{ (c['nombre'] if 'nombre' in c.keys() else '') }}</b> - {{ (c['producto'] if 'producto' in c.keys() else '') }} - Cuota {{ (c['nro'] if 'nro' in c.keys() else '') }} de {{ (c['cant_cuotas'] if 'cant_cuotas' in c.keys() else '') }} - Pagadas: {{ (c['pagadas'] if 'pagadas' in c.keys() else '') }} - Faltan: {{ (c['faltan'] if 'faltan' in c.keys() else '') }} - ${{ '%.2f'|format((c['monto'] if 'monto' in c.keys() else 0)) }} - Vence: {{ (c['vencimiento'] if 'vencimiento' in c.keys() else '') }} - Recargo: ${{ c.recargo }}<br><a class="wsp" href="https://wa.me/54{{ (c['telefono'] if 'telefono' in c.keys() else '') }}?text=Hola%20{{ (c['nombre'] if 'nombre' in c.keys() else '') }}%2C%20le%20escribimos%20de%20Electros%20Ander%20para%20recordarle%20que%20su%20cuota%20N%C2%B0%20{{ (detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).nro_proxima }}%20de%20su%20{{ (detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).producto }}%2C%20por%20un%20monto%20de%20%24{{ '%.2f'|format((detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).proximo_monto) }}%2C%20vence%20el%20{{ (detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).proxima }}.%20Muchas%20gracias.">WhatsApp</a> <a href="/pagar/{{ (c['id'] if 'id' in c.keys() else '') }}" style="background:linear-gradient(135deg,#00c853,#00e676);color:white;padding:5px 11px;border-radius:20px;font-weight:bold;font-size:13px;text-decoration:none;display:inline-block;" onclick="return confirm(\'¿Estás seguro de que el cliente ya pagó toda la cuota?\');">✓ Pagada</a> <form action="/pago_parcial/{{ (c['id'] if 'id' in c.keys() else '') }}" method="post" style="display:inline"><input name="monto" type="number" step="0.01" placeholder="Pago parcial" required style="width:110px"><button style="background:#2563eb !important;color:white !important;width:auto !important;padding:11px 20px !important;border-radius:12px !important;display:inline-block !important;font-weight:700 !important;border:none !important;cursor:pointer">Parcial</button></form></p><form action="/recargo/{{ (c['id'] if 'id' in c.keys() else '') }}" method="post"><input name="recargo" placeholder="Poner recargo manual"><button>Guardar recargo</button></form><hr>{% else %}<p>No hay vencidas. Genial!</p>{% endfor %}</div>
+<div class="caja amarillo"><h2>Vencen Mañana</h2>{% for c in vencen_manana %}<p><b>{{ (c['nombre'] if 'nombre' in c.keys() else '') }}</b> - {{ (c['producto'] if 'producto' in c.keys() else '') }} - Cuota {{ (c['nro'] if 'nro' in c.keys() else '') }} de {{ (c['cant_cuotas'] if 'cant_cuotas' in c.keys() else '') }} - Pagadas: {{ (c['pagadas'] if 'pagadas' in c.keys() else '') }} - Faltan: {{ (c['faltan'] if 'faltan' in c.keys() else '') }} - ${{ '%.2f'|format((c['monto'] if 'monto' in c.keys() else 0)) }} - {{ (c['vencimiento'] if 'vencimiento' in c.keys() else '') }}</p>{% else %}<p>Nadie vence mañana</p>{% endfor %}</div>
+<div class="caja"><h2><input id="buscarCliente" placeholder="🔍 Buscar cliente..." style="padding:12px;border-radius:20px;border:1.5px solid #00cfff;width:100%;font-size:16px;margin:10px 0;">Saldos por Cliente</h2>{% for c in clientes %}<div class="cliente-card" style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)"><div class="top"><span class="nombre" style="font-size:18px;font-weight:800;margin-right:8px">{{(c['nombre'] if 'nombre' in c.keys() else '')}}</span><span class="prod" style="background:#eef2ff;color:#3730a3;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:700">{{(detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).producto}}</span></div><div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0"><div class="dato" style="background:#f8fafc;line-height:1.4;border-radius:12px;padding:10px"><small style="display:block;color:#64748b;font-size:12px;margin-bottom:4px">Total</small><b>${{ '%.2f'|format((detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).total) }}</b></div><div class="dato debe" style="background:#fef2f2;line-height:1.4;border-radius:12px;padding:10px"><small style="display:block;color:#64748b;font-size:12px;margin-bottom:4px">Debe</small><b>${{ '%.2f'|format(saldos[(c['id'] if 'id' in c.keys() else '')]) }}</b></div><div class="dato" style="background:#f8fafc;line-height:1.4;border-radius:12px;padding:10px"><small style="display:block;color:#64748b;font-size:12px;margin-bottom:4px">Cuotas</small><b>{{(detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).pagadas}}/{{(detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).cant}} pagadas</b><br><small>Faltan {{(detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).pendientes}}</small></div><div class="dato" style="background:#f8fafc;line-height:1.4;border-radius:12px;padding:10px"><small style="display:block;color:#64748b;font-size:12px;margin-bottom:4px">Próxima cuota</small><b>{{(detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).proxima}}</b><br><small>${{ '%.2f'|format((detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).proximo_monto) }}</small></div></div><div class="btns" style="display:flex;gap:10px;margin-top:6px"><a href="https://wa.me/54{{ (c['telefono'] if 'telefono' in c.keys() else '') }}?text=Hola%20{{ (c['nombre'] if 'nombre' in c.keys() else '') }}%2C%20le%20escribimos%20de%20Electros%20Ander%20para%20recordarle%20que%20su%20cuota%20N%C2%B0%20{{ (detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).nro_proxima }}%20de%20su%20{{ (detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).producto }}%2C%20por%20un%20monto%20de%20%24{{ '%.2f'|format((detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).proximo_monto) }}%2C%20vence%20el%20{{ (detalle.get(c['cliente_id']) if 'cliente_id' in c.keys() and c['cliente_id'] in detalle else (detalle.get(c['id']) if 'id' in c.keys() and c['id'] in detalle else {'proximo_monto':0,'producto':'','total':0,'monto_cuota':0})).proxima }}.%20Muchas%20gracias." target="_blank" style="flex:1;background:linear-gradient(135deg,#25D366,#128C7E);color:white;text-decoration:none;text-align:center;padding:12px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(37,211,102,.35);display:flex;align-items:center;justify-content:center;gap:6px">💬 WhatsApp</a> <a onclick='return confirm("Seguro queres borrar?")' href="/eliminar_cliente/{{ (c['id'] if 'id' in c.keys() else '') }}" style="flex:1;background:#fff;color:#dc2626;border:1.5px solid #fecaca;text-decoration:none;text-align:center;padding:12px;border-radius:12px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px">🗑 Borrar</a></div></div>{% else %}<p>No hay clientes</p>{% endfor %}</div><div class="caja"><h2>Agregar Cliente</h2><form action="/agregar_cliente" method="post"><input name="nombre" placeholder="Nombre y apellido" required><input name="telefono" placeholder="Telefono ej: 3815123456" required><input name="dni" placeholder="DNI"><button>Guardar Cliente</button></form></div><div class="caja"><h2>Agregar Cliente Viejo (ya paga cuotas)</h2><form action="/agregar_cliente_viejo" method="post"><input name="nombre" placeholder="Nombre y apellido" required><input name="telefono" placeholder="Telefono"><input name="dni" placeholder="DNI"><input name="producto" placeholder="Ej: Heladera" required><input name="total" type="number" step="0.01" placeholder="Precio total ej: 800000" required><input name="cant_cuotas" type="number" placeholder="Cantidad total de cuotas ej: 8" required><input name="monto_cuota" type="number" step="0.01" placeholder="Monto de cada cuota ej: 100000" required><input name="cuotas_pagadas" type="number" placeholder="Cuantas ya pago ej: 3" required><input name="proxima_vencimiento" type="date" required><small>Proxima fecha que tiene que pagar</small><button>Guardar Cliente Viejo</button></form></div>
+<div class="caja"><h2>Nueva Venta en Cuotas</h2><form action="/nueva_venta" method="post"><div id="selClienteMsg" style="display:none;margin-top:6px;padding:8px;background:#e6f7eb;border:2px solid #0a7a2f;border-radius:8px;font-weight:bold;color:#0a7a2f"></div><select name="cliente_id" required>{% for cl in clientes %}<option value="{{ cl.id }}">{{ cl.nombre }}</option>{% endfor %}</select><input name="producto" placeholder="Ej: Heladera Samsung" required><input name="total" type="number" placeholder="Precio total" required><input name="entrega" type="number" placeholder="Entrega inicial" required><input name="cant_cuotas" type="number" placeholder="Cantidad de cuotas" required><input name="primer_vencimiento" type="date" required><button>Crear Venta y Cuotas</button></form></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // 1) Desplegable de Nueva Venta: select cliente_id
+  var sel = document.querySelector('select[name="cliente_id"]');
+  if(sel){
+    sel.addEventListener('change', function(){
+      Array.from(sel.options).forEach(function(o){
+        o.text = o.text.replace(/^✓\s*/, '');
+      });
+      var cur = sel.options[sel.selectedIndex];
+      if(cur && cur.value !== '') cur.text = '✓ ' + cur.text;
+    });
+  }
+  // 2) Tarjetas de Saldos: al hacer click, tilde en la tarjeta
+  document.querySelectorAll('.cliente-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      document.querySelectorAll('.cliente-card').forEach(function(c2){
+        c2.style.border = '';
+        var n = c2.querySelector('b, strong, div');
+        if(n) n.textContent = n.textContent.replace(/^✓\s*/, '');
+      });
+      card.style.border = '2px solid #0a7a2f';
+      var n2 = card.querySelector('b, strong, div');
+      if(n2 && !n2.textContent.startsWith('✓ ')) n2.textContent = '✓ ' + n2.textContent.trim();
+    });
+  });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var sel = document.querySelector('select[name="cliente_id"]');
+  var msg = document.getElementById('selClienteMsg');
+  if(!sel || !msg) return;
+  function actualizar(){
+    var cur = sel.options[sel.selectedIndex];
+    var nombre = cur ? cur.text.replace(/^✓\s*/, '').trim() : '';
+    if(!nombre || sel.value===''){ msg.style.display='none'; return; }
+    msg.style.display='block';
+    msg.textContent = '✓ ' + nombre + ' seleccionado';
+    Array.from(sel.options).forEach(function(o){ o.text = o.text.replace(/^✓\s*/, ''); });
+    if(cur) cur.text = '✓ ' + nombre;
+  }
+  sel.addEventListener('change', actualizar);
+  sel.addEventListener('click', function(){ setTimeout(actualizar, 100); });
+  actualizar();
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var busc = document.getElementById('buscarCliente');
+  if(!busc) return;
+  // Clic en cualquier tarjeta / renglon de la lista de clientes
+  document.addEventListener('click', function(e){
+    var card = e.target.closest ? e.target.closest('.cliente-card') : null;
+    if(!card) return;
+    // Sacar tildes viejos
+    document.querySelectorAll('.cliente-card').forEach(function(c2){
+      c2.style.border = '';
+      c2.querySelectorAll('.tilde-sel').forEach(function(s){ s.remove(); });
+    });
+    // Poner tilde en la elegida
+    card.style.border = '2px solid #0a7a2f';
+    var sp = document.createElement('span');
+    sp.className = 'tilde-sel';
+    sp.textContent = '✓ ';
+    sp.style.color = '#0a7a2f';
+    sp.style.fontWeight = 'bold';
+    sp.style.fontSize = '18px';
+    card.prepend(sp);
+    // Tambien dejar el nombre en la barra con tilde
+    var nombre = card.textContent.replace(/^✓\s*/, '').trim().split('\n')[0].trim();
+    busc.value = '✓ ' + nombre;
+  });
+});
+</script>
+
+<script>
+function formatearPesosArg(){
+  function fmt(n){ return n.toLocaleString('es-AR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(node){
+    var txt = node.nodeValue;
+    if(!txt || !txt.includes('$')) return;
+    if(/\$\d{1,3}(\.\d{3})*,\d{2}/.test(txt)) return;
+    if(node.parentNode && (node.parentNode.tagName==='INPUT' || node.parentNode.tagName==='SELECT' || node.parentNode.tagName==='OPTION')) return;
+    node.nodeValue = txt.replace(/\$(\d+(?:\.\d+)?)/g, function(m, num){
+      var v = parseFloat(num);
+      if(isNaN(v)) return m;
+      return '$' + fmt(v);
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded', formatearPesosArg);
+setTimeout(formatearPesosArg, 500);
+setTimeout(formatearPesosArg, 1200);
+</script>
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>
